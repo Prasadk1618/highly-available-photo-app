@@ -1,0 +1,16 @@
+[Unit]
+Description=Node App
+After=network.target
+
+[Service]
+Environment=ON_EC2=true
+Environment=AWS_REGION=ap-south-1
+Environment=PARAM_PATH=/prod/app/
+WorkingDirectory=/opt/app
+ExecStart=/usr/bin/node /opt/app/server.js
+Restart=always
+User=ec2-user
+Group=ec2-user
+
+[Install]
+WantedBy=multi-user.target
